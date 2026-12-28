@@ -35,7 +35,7 @@ AMAZON-CLONE/
 1. Clone this repository:
 
 ```bash
-
+gh repo clone Shwan08/AMAZONCLONE
 ```
 
 2. Open the project folder.
@@ -49,4 +49,4 @@ Completed – Personal Frontend Development Project.
 
 **Kunal Singh**
 
-[GitHub](https://github.com/YOUR_USERNAME) | [LinkedIn](https://linkedin.com/in/kunalsingh08)
+

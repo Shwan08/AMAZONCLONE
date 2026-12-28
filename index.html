@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amazon Clone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #eaeded;
+            color: #111;
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .topbar {
+            background: #131921;
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 10px 16px;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .topbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .topbar .logo span {
+            color: #febd69;
+        }
+
+        .topbar .location,
+        .topbar .account,
+        .topbar .orders,
+        .topbar .cart {
+            display: flex;
+            flex-direction: column;
+            font-size: 12px;
+            line-height: 1.2;
+            cursor: pointer;
+        }
+
+        .topbar .location strong,
+        .topbar .account strong,
+        .topbar .orders strong,
+        .topbar .cart strong {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .topbar .search-wrapper {
+            flex: 1;
+            display: flex;
+            background: white;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid #f0c14b;
+        }
+
+        .topbar .search-wrapper select {
+            background: #f3f3f3;
+            border: none;
+            padding: 0 8px;
+            color: #111;
+            font-size: 14px;
+            appearance: none;
+        }
+
+        .topbar .search-wrapper input {
+            flex: 1;
+            border: none;
+            padding: 10px 12px;
+            font-size: 15px;
+        }
+
+        .topbar .search-wrapper input:focus {
+            outline: none;
+        }
+
+        .topbar .search-wrapper button {
+            width: 55px;
+            border: none;
+            background: #febd69;
+            cursor: pointer;
+        }
+
+        .topbar .search-wrapper button:hover {
+            background: #f3a847;
+        }
+
+        .topbar .cart {
+            align-items: flex-end;
+        }
+
+        .appbar {
+            background: #232f3e;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 10px 16px;
+            font-size: 14px;
+        }
+
+        .appbar span {
+            cursor: pointer;
+        }
+
+        .content {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 20px 16px 40px;
+        }
+
+        .hero {
+            position: relative;
+            background: linear-gradient(180deg, rgba(2, 27, 44, 0.9), rgba(2, 27, 44, 0.9)),
+                url('https://images.pexels.com/photos/3184306/pexels-photo-3184306.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;
+            height: 420px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 4vw, 56px);
+            margin-bottom: 14px;
+        }
+
+        .hero p {
+            max-width: 760px;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        .tiles {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            margin-bottom: 24px;
+        }
+
+        .tile {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .tile:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+        }
+
+        .tile img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .tile-body {
+            padding: 16px;
+        }
+
+        .tile-body h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .tile-body p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .tile-body .price {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111;
+        }
+
+        .product-row {
+            background: #fff;
+            padding: 22px;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 24px;
+        }
+
+        .product-row h2 {
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .product-list {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .product {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 14px;
+            border: 1px solid #e3e3e3;
+            border-radius: 8px;
+            transition: border-color 0.2s ease;
+            background: #fafafa;
+        }
+
+        .product:hover {
+            border-color: #c7c7c7;
+        }
+
+        .product img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .product-info h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .product-info p {
+            font-size: 14px;
+            color: #4a4a4a;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .product-info .price {
+            font-weight: 700;
+            color: #111;
+        }
+
+        .search-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            z-index: 2000;
+            padding: 70px 20px 20px;
+            overflow-y: auto;
+        }
+
+        .search-overlay.active {
+            display: block;
+        }
+
+        .search-panel {
+            background: #fff;
+            border-radius: 10px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .search-panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .search-panel-header h2 {
+            font-size: 24px;
+        }
+
+        .search-panel-header button {
+            border: none;
+            background: transparent;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .search-results-grid {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        }
+
+        .search-result-card {
+            display: flex;
+            gap: 14px;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .search-result-card img {
+            width: 120px;
+            object-fit: cover;
+        }
+
+        .search-result-info {
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .search-result-info h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .search-result-info p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .search-result-info .price {
+            font-weight: 700;
+            color: #111;
+        }
+
+        .search-empty {
+            text-align: center;
+            padding: 36px 16px;
+            color: #555;
+            font-size: 18px;
+        }
+
+        @media (max-width: 960px) {
+
+            .topbar,
+            .appbar {
+                flex-wrap: wrap;
+            }
+
+            .topbar .nav-group,
+            .appbar {
+                width: 100%;
+            }
+
+            .search-panel-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="logo">
+            <span>A</span>mazon
+        </div>
+
+        <div class="location">
+            <span>Hello</span>
+            <strong>Select your address</strong>
+        </div>
+
+        <div class="search-wrapper">
+            <select id="categorySelect">
+                <option value="all">All</option>
+                <option value="electronics">Electronics</option>
+                <option value="books">Books</option>
+                <option value="fashion">Fashion</option>
+                <option value="home">Home</option>
+                <option value="toys">Toys</option>
+            </select>
+            <input id="searchInput" type="text" placeholder="Search Amazon" aria-label="Search Amazon" />
+            <button id="searchButton" aria-label="Search button">🔍</button>
+        </div>
+
+        <div class="account">
+            <span>Hello, Sign in</span>
+            <strong>Account & Lists</strong>
+        </div>
+
+        <div class="orders">
+            <span>Returns</span>
+            <strong>& Orders</strong>
+        </div>
+
+        <div class="cart">
+            <span>Cart</span>
+            <strong>0</strong>
+        </div>
+    </header>
+
+    <nav class="appbar">
+        <span>All</span>
+        <span>Prime Video</span>
+        <span>Amazon Business</span>
+        <span>Today's Deals</span>
+        <span>Customer Service</span>
+        <span>Gift Cards</span>
+        <span>Sell</span>
+    </nav>
+
+    <main class="content">
+        <section class="hero">
+            <h1>Shop deals, find favorites, discover what’s new</h1>
+            <p>Find everything from electronics and books to fashion and home essentials — all in one place.</p>
+        </section>
+
+        <section class="tiles">
+            <article class="tile">
+                <img src="https://images.pexels.com/photos/4492120/pexels-photo-4492120.jpeg?auto=compress&cs=tinysrgb&w=800"
+                    alt="Today's Deals" />
+                <div class="tile-body">
+                    <h3>Today's Deals</h3>
+                    <p>Save on selected electronics, home essentials, and fashion items.</p>
+                </div>
+            </article>
+            <article class="tile">
+                <img src="https://images.pexels.com/photos/716398/pexels-photo-716398.jpeg?auto=compress&cs=tinysrgb&w=800"
+                    alt="Prime" />
+                <div class="tile-body">
+                    <h3>Amazon Prime</h3>
+                    <p>Enjoy movies, shipping benefits, and exclusive offers with Prime.</p>
+                </div>
+            </article>
+            <article class="tile">
+                <img src="https://images.pexels.com/photos/3757054/pexels-photo-3757054.jpeg?auto=compress&cs=tinysrgb&w=800"
+                    alt="Gift Cards" />
+                <div class="tile-body">
+                    <h3>Gift Cards</h3>
+                    <p>Give the perfect gift for birthdays, celebrations, and special moments.</p>
+                </div>
+            </article>
+            <article class="tile">
+                <img src="https://images.pexels.com/photos/7156886/pexels-photo-7156886.jpeg?auto=compress&cs=tinysrgb&w=800"
+                    alt="Best Sellers" />
+                <div class="tile-body">
+                    <h3>Best Sellers</h3>
+                    <p>Browse top-rated products and popular picks from customers worldwide.</p>
+                </div>
+            </article>
+        </section>
+
+        <section class="product-row">
+            <h2>Recommended for you</h2>
+            <div class="product-list" id="productList"></div>
+        </section>
+    </main>
+
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-panel">
+            <div class="search-panel-header">
+                <h2 id="resultsTitle">Search results</h2>
+                <button id="closeSearch">✕</button>
+            </div>
+            <div class="search-results-grid" id="searchResults"></div>
+            <div class="search-empty" id="searchEmpty" style="display:none;">
+                No results found. Try another search term.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            { title: 'Echo Dot (5th Gen)', category: 'electronics', description: 'Smart speaker with Alexa.', price: '₹3,999', image: 'https://images.pexels.com/photos/6054194/pexels-photo-6054194.jpeg?auto=compress&cs=tinysrgb&w=800' },
+            { title: 'Kindle Paperwhite', category: 'books', description: 'Waterproof e-reader with a built-in light.', price: '₹14,999', image: 'https://images.pexels.com/photos/5160600/pexels-photo-5160600.jpeg?auto=compress&cs=tinysrgb&w=800' },
+            { title: 'Apple AirPods Pro', category: 'electronics', description: 'Noise cancelling wireless earbuds.', price: '₹24,900', image: 'https://images.pexels.com/photos/374870/pexels-photo-374870.jpeg?auto=compress&cs=tinysrgb&w=800' },
+            { title: 'Men’s Running Shoes', category: 'fashion', description: 'Lightweight and comfortable.', price: '₹2,499', image: 'https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg?auto=compress&cs=tinysrgb&w=800' },
+            { title: 'Nonstick Cookware Set', category: 'home', description: 'Durable pots and pans for every meal.', price: '₹5,299', image: 'https://images.pexels.com/photos/921515/pexels-photo-921515.jpeg?auto=compress&cs=tinysrgb&w=800' },
+            { title: 'Kids’ Learning Tablet', category: 'toys', description: 'Safe tablet made for kids with fun apps.', price: '₹4,799', image: 'https://images.pexels.com/photos/6932679/pexels-photo-6932679.jpeg?auto=compress&cs=tinysrgb&w=800' },
+            { title: 'Smart LED TV', category: 'electronics', description: '4K UHD Smart TV with vibrant colors.', price: '₹31,999', image: 'https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg?auto=compress&cs=tinysrgb&w=800' },
+            { title: 'Organic Cotton Shirt', category: 'fashion', description: 'Soft and breathable casual shirt.', price: '₹1,599', image: 'https://images.pexels.com/photos/298864/pexels-photo-298864.jpeg?auto=compress&cs=tinysrgb&w=800' }
+        ];
+
+        const productList = document.getElementById('productList');
+        const searchOverlay = document.getElementById('searchOverlay');
+        const searchResults = document.getElementById('searchResults');
+        const searchEmpty = document.getElementById('searchEmpty');
+        const resultsTitle = document.getElementById('resultsTitle');
+        const searchInput = document.getElementById('searchInput');
+        const categorySelect = document.getElementById('categorySelect');
+        const searchButton = document.getElementById('searchButton');
+        const closeSearch = document.getElementById('closeSearch');
+
+        function renderRecommended() {
+            productList.innerHTML = products.map(product => `
+                <div class="product">
+                    <img src="${product.image}" alt="${product.title}" />
+                    <div class="product-info">
+                        <h3>${product.title}</h3>
+                        <p>${product.description}</p>
+                        <div class="price">${product.price}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function searchProducts(query, category) {
+            const normalized = query.trim().toLowerCase();
+            if (!normalized) {
+                return [];
+            }
+
+            return products.filter(product => {
+                const matchesText = product.title.toLowerCase().includes(normalized) || product.description.toLowerCase().includes(normalized);
+                const matchesCategory = category === 'all' || product.category === category;
+                return matchesText && matchesCategory;
+            });
+        }
+
+        function showSearchResults(items, query, category) {
+            resultsTitle.textContent = `Search results for "${query}"${category !== 'all' ? ' in ' + category : ''}`;
+            searchResults.innerHTML = '';
+
+            if (!items.length) {
+                searchEmpty.style.display = 'block';
+                return;
+            }
+
+            searchEmpty.style.display = 'none';
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'search-result-card';
+                card.innerHTML = `
+                    <img src="${item.image}" alt="${item.title}" />
+                    <div class="search-result-info">
+                        <h3>${item.title}</h3>
+                        <p>${item.description}</p>
+                        <div class="price">${item.price}</div>
+                    </div>
+                `;
+                card.addEventListener('click', () => alert('Added "' + item.title + '" to your cart.'));
+                searchResults.appendChild(card);
+            });
+        }
+
+        function performSearch() {
+            const query = searchInput.value;
+            const category = categorySelect.value;
+            const results = searchProducts(query, category);
+            showSearchResults(results, query || 'all products', category);
+            searchOverlay.classList.add('active');
+        }
+
+        searchButton.addEventListener('click', performSearch);
+
+        searchInput.addEventListener('keypress', event => {
+            if (event.key === 'Enter') {
+                performSearch();
+            }
+        });
+
+        closeSearch.addEventListener('click', () => {
+            searchOverlay.classList.remove('active');
+        });
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                searchOverlay.classList.remove('active');
+            }
+        });
+
+        renderRecommended();
+    </script>
+</body>
+
+</html>
